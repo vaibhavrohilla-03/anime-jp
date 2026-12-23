@@ -1,0 +1,24 @@
+services:
+  anime-jp:
+    build: .
+    image: anime-jp:latest
+    stdin_open: true
+    tty: true
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      JIMAKU_API_TOKEN: ${JIMAKU_API_TOKEN:-}
+      NYAA_CAT: ${NYAA_CAT:-1_2}
+      NYAA_FILTER: ${NYAA_FILTER:-0}
+      ANIME_JP_YES: ${ANIME_JP_YES:-}
+      ANIME_JP_ALLOW_UNSAFE: ${ANIME_JP_ALLOW_UNSAFE:-}
+      ANIME_JP_VIDEOS: /videos
+      ANIME_JP_CACHE: /cache
+      DISPLAY: ${DISPLAY:-}
+      WAYLAND_DISPLAY: ${WAYLAND_DISPLAY:-}
+      XDG_RUNTIME_DIR: /run/user/1000
+      PULSE_SERVER: ${PULSE_SERVER:-unix:/run/user/1000/pulse/native}
+    volumes:
+      - ${ANIME_JP_VIDEOS:-${HOME}/Videos/anime}:/videos
+      - ${ANIME_JP_CACHE:-${HOME}/.cache/anime-jp}:/cache
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ${XDG_RUNTIME_DIR:-/run/user/1000}:/run/user/1000
