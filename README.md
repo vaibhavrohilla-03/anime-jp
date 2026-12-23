@@ -2,8 +2,6 @@
 
 Search Nyaa, pick a release with fzf, and stream or download anime with Japanese subtitles fetched from Jimaku — all from one small cross-platform Python command.
 
-`anime-jp` is a zero-runtime-dependency Python (3.10+) port of a Bash workflow. It runs on Linux, macOS and native Windows (PowerShell, cmd and Windows Terminal) and delegates playback and torrenting to `mpv` and `webtorrent-cli`, so there is nothing to build.
-
 ## Features
 
 - **Interactive Nyaa search** — RSS results in an fzf picker with trusted/remake flags, seeders, size, live title preview, and `c` to copy the `.torrent` URL when a clipboard backend is available.
